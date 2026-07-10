@@ -1,12 +1,10 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:ligo_wallet_app/core/auth/token_refresh_handler.dart';
 import 'package:ligo_wallet_app/core/network/dio_factory.dart';
 import 'package:ligo_wallet_app/core/storage/secure_storage_service.dart';
 
 class AuthTokenRefreshHandlerImpl implements AuthTokenRefreshHandler {
-  AuthTokenRefreshHandlerImpl(this._storageService)
-    : _dio = DioFactory.create();
+  AuthTokenRefreshHandlerImpl(this._storageService) : _dio = DioFactory.create();
 
   final SecureStorageService _storageService;
   final Dio _dio;
@@ -36,10 +34,7 @@ class AuthTokenRefreshHandlerImpl implements AuthTokenRefreshHandler {
     }
 
     try {
-      final response = await _dio.post<Map<String, dynamic>>(
-        '/auth/refresh',
-        data: {'refreshToken': refreshToken},
-      );
+      final response = await _dio.post<Map<String, dynamic>>('/auth/refresh', data: {'refreshToken': refreshToken});
 
       final data = response.data;
 
@@ -51,11 +46,8 @@ class AuthTokenRefreshHandlerImpl implements AuthTokenRefreshHandler {
       if (accessToken == null || newRefreshToken == null) {
         return false;
       }
-      debugPrint('habemus tokens');
-      await _storageService.saveTokens(
-        accessToken: accessToken,
-        refreshToken: newRefreshToken,
-      );
+
+      await _storageService.saveTokens(accessToken: accessToken, refreshToken: newRefreshToken);
 
       return true;
     } catch (_) {

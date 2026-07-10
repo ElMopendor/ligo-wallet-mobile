@@ -12,10 +12,9 @@ Flutter • Clean Architecture • BLoC • Dio • GoRouter
 
 Aplicación móvil desarrollada en Flutter para la gestión de cuentas, movimientos y transferencias de dinero.
 
---
-
 ## Tabla de contenidos
 
+- Recursos adicionales
 - Requisitos previos
 - Configuración del proyecto
 - Variables de entorno
@@ -28,6 +27,16 @@ Aplicación móvil desarrollada en Flutter para la gestión de cuentas, movimien
 - Cumplimiento de requerimientos
 - Tecnologías utilizadas
 - Decisiones técnicas
+
+--
+
+## Recursos adicionales
+
+Con el objetivo de facilitar la revisión de la prueba técnica, se incluyen los siguientes recursos:
+
+- **Declaración de uso de Inteligencia Artificial:** [`AI-DECLARATION-USE.md`](AI-DECLARATION-USE.md)
+- **Capturas de pantalla y video demostrativo:**  
+  https://drive.google.com/drive/folders/1uXhE7mwqa8XhXf5MKE6OwMIReCxllZke?usp=sharing
 
 --
 
@@ -73,7 +82,7 @@ La aplicación utiliza `--dart-define` para configurar la URL base del backend.
 Ejemplo:
 
 ```bash
---dart-define=API_BASE_URL=http://localhost:3000
+--dart-define=API_BASE_URL=http://10.0.2.2:3000
 ```
 
 Si ejecuta la aplicación desde un dispositivo físico, reemplace `localhost` por la dirección IP de la máquina donde se encuentre ejecutando el backend.

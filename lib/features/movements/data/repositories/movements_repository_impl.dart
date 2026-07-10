@@ -29,9 +29,7 @@ class MovementsRepositoryImpl implements MovementsRepository {
       );
 
       return Right(result);
-    } catch (error, st) {
-      print(error);
-      print(st);
+    } catch (error ) {
       return Left(ErrorHandler.handle(error));
     }
   }
