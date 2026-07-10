@@ -6,8 +6,8 @@ import 'package:ligo_wallet_app/core/usecase/usecase.dart';
 import 'package:ligo_wallet_app/features/movements/domain/entities/public_user_entity.dart';
 import 'package:ligo_wallet_app/features/movements/domain/repositories/users_repository.dart';
 
-class FindUserByPhoneUseCase
-    implements UseCase<PublicUserEntity, FindUserByPhoneParams> {
+/// Returns the public information of a user by phone number.
+class FindUserByPhoneUseCase implements UseCase<PublicUserEntity, FindUserByPhoneParams> {
   const FindUserByPhoneUseCase(this.repository);
 
   final UsersRepository repository;
@@ -25,13 +25,4 @@ class FindUserByPhoneParams extends Equatable {
 
   @override
   List<Object?> get props => [phoneNumber];
-}
-
-class FindUserByOperationIdParams extends Equatable {
-  const FindUserByOperationIdParams(this.operationId);
-
-  final String operationId;
-
-  @override
-  List<Object?> get props => [operationId];
 }

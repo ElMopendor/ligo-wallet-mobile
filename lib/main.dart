@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:ligo_wallet_app/core/presentation/bloc/app_events/movement_updates_cubit.dart';
 import 'package:ligo_wallet_app/core/presentation/bloc/connectivity/connectivity_cubit.dart';
@@ -18,6 +19,8 @@ Future<void> main() async {
 
   await initDependencies();
   await sl<SecureStorageService>().clearTokens();
+
+  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
 
   runApp(LigoWalletApp());
 }

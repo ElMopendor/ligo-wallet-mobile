@@ -1,11 +1,11 @@
 import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
+import 'package:ligo_wallet_app/core/error/failure.dart';
+import 'package:ligo_wallet_app/core/usecase/usecase.dart';
+import 'package:ligo_wallet_app/features/auth/domain/entities/user_entity.dart';
+import 'package:ligo_wallet_app/features/auth/domain/repositories/auth_repository.dart';
 
-import '../../../../core/error/failure.dart';
-import '../../../../core/usecase/usecase.dart';
-import '../entities/user_entity.dart';
-import '../repositories/auth_repository.dart';
-
+/// Authenticates a user.
 class LoginUseCase implements UseCase<UserEntity, LoginParams> {
   const LoginUseCase(this.repository);
 
@@ -13,10 +13,7 @@ class LoginUseCase implements UseCase<UserEntity, LoginParams> {
 
   @override
   Future<Either<Failure, UserEntity>> call(LoginParams params) {
-    return repository.login(
-      identifier: params.identifier,
-      password: params.password,
-    );
+    return repository.login(identifier: params.identifier, password: params.password);
   }
 }
 

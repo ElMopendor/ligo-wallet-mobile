@@ -1,7 +1,12 @@
 import 'package:dio/dio.dart';
 import 'package:ligo_wallet_app/features/movements/data/models/account_model.dart';
 
+/// Defines the contract for remote account-related operations.
+///
+/// Implementations are responsible for communicating with the accounts
+/// REST API.
 abstract class AccountsRemoteDataSource {
+  /// Returns the account associated with the authenticated user.
   Future<AccountModel> getMyAccount();
 }
 

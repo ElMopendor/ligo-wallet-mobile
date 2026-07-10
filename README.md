@@ -24,6 +24,7 @@ Aplicación móvil desarrollada en Flutter para la gestión de cuentas, movimien
 - Gestión de estado
 - Organización del proyecto
 - Capturas de pantalla
+- Documentación del código
 - Cumplimiento de requerimientos
 - Tecnologías utilizadas
 - Decisiones técnicas
@@ -338,6 +339,32 @@ feature
 
 ---
 
+## Documentación del código
+
+El proyecto incluye documentación en el código mediante comentarios de documentación de Dart (`///`).
+
+Para generar la documentación de la API localmente:
+
+```bash
+dart doc
+```
+
+Una vez generada, abra el siguiente archivo en su navegador:
+
+```text
+doc/api/index.html
+```
+
+La documentación generada incluye:
+
+- Repositorios del dominio.
+- Data Sources.
+- Casos de uso.
+- Clases públicas.
+- Contratos de la API.
+
+---
+
 ## Cumplimiento de requerimientos
 
 ### Arquitectura y buenas prácticas
@@ -419,3 +446,7 @@ Durante el desarrollo se priorizó:
 - Centralización de la gestión de dependencias.
 - Centralización del manejo de errores.
 - Reutilización de componentes y widgets.
+
+```
+
+```

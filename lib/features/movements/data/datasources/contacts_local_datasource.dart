@@ -2,7 +2,11 @@ import 'package:flutter_contacts/flutter_contacts.dart';
 import 'package:ligo_wallet_app/features/movements/data/providers/contacts_provider.dart';
 import 'package:ligo_wallet_app/features/movements/domain/entities/contact_entity.dart';
 
+/// Defines the contract for local contact-related operations.
+///
+/// Implementations are responsible for accessing the device contacts.
 abstract class ContactsLocalDataSource {
+  /// Returns the contacts available on the user's device.
   Future<List<ContactEntity>> getContacts();
 }
 

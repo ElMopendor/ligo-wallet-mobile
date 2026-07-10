@@ -6,8 +6,8 @@ import 'package:ligo_wallet_app/core/usecase/usecase.dart';
 import 'package:ligo_wallet_app/features/movements/domain/entities/movements_page_entity.dart';
 import 'package:ligo_wallet_app/features/movements/domain/repositories/movements_repository.dart';
 
-class GetMovementsUseCase
-    implements UseCase<MovementsPageEntity, GetMovementsParams> {
+/// Returns a paginated list of movements.
+class GetMovementsUseCase implements UseCase<MovementsPageEntity, GetMovementsParams> {
   const GetMovementsUseCase(this.repository);
 
   final MovementsRepository repository;
@@ -25,13 +25,7 @@ class GetMovementsUseCase
 }
 
 class GetMovementsParams extends Equatable {
-  const GetMovementsParams({
-    this.search,
-    this.type,
-    this.status,
-    this.page = 1,
-    this.limit = 20,
-  });
+  const GetMovementsParams({this.search, this.type, this.status, this.page = 1, this.limit = 20});
 
   final String? search;
   final String? type;
