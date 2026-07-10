@@ -88,7 +88,6 @@ class _MovementsHistoryView extends StatelessWidget {
                     }
 
                     if (state is MovementsSuccess) {
-                      debugPrint('items length: ${state.items.length}');
                       if (state.items.isEmpty) {
                         return const SliverFillRemaining(
                           child: AppPlaceholder(

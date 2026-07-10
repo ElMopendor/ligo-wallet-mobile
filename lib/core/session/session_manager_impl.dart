@@ -20,10 +20,7 @@ class SessionManagerImpl implements SessionManager {
 
     _loggingOut = true;
 
-    print('SESSION MANAGER: clearing tokens');
     await _storageService.clearTokens();
-
-    print('SESSION MANAGER: emitting expired');
     _controller.add(null);
   }
 
