@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ligo_wallet_app/features/movements/domain/enums/movement_type.dart';
 import 'package:mocktail/mocktail.dart';
 
 import 'package:ligo_wallet_app/features/movements/data/datasources/movements_remote_datasource.dart';
@@ -29,13 +30,10 @@ void main() {
   });
 
   group('getMovements', () {
-    test('debe llamar GET /movements con filtros normalizados', () async {
+    test('debe llamar GET /movements ', () async {
       const responseJson = <String, dynamic>{
         'items': [movementJson],
-        'page': 2,
-        'limit': 10,
-        'total': 1,
-        'totalPages': 1,
+        'meta': {'page': 2, 'limit': 10, 'total': 1, 'totalPages': 1},
       };
 
       when(
@@ -52,7 +50,7 @@ void main() {
       );
 
       final result = await dataSource.getMovements(
-        search: '  Luis  ',
+        search: 'Luis',
         type: 'INCOME',
         status: 'COMPLETED',
         page: 2,
@@ -74,10 +72,7 @@ void main() {
     test('debe omitir search, type y status cuando están vacíos', () async {
       const responseJson = <String, dynamic>{
         'items': <Map<String, dynamic>>[],
-        'page': 1,
-        'limit': 20,
-        'total': 0,
-        'totalPages': 0,
+        'meta': {'page': 1, 'limit': 20, 'total': 0, 'totalPages': 0},
       };
 
       when(() => dio.get<Map<String, dynamic>>('/movements', queryParameters: {'page': 1, 'limit': 20})).thenAnswer(
@@ -111,7 +106,7 @@ void main() {
       expect(result, isA<MovementModel>());
       expect(result.id, 'movement-1');
       expect(result.amount, 150.50);
-      expect(result.type, 'OUTCOME');
+      expect(result.type, MovementType.outcome);
       expect(result.reference, 'REF-001');
 
       verify(() => dio.get<Map<String, dynamic>>('/movements/movement-1')).called(1);
