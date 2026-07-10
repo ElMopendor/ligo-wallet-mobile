@@ -6,16 +6,14 @@ import 'package:ligo_wallet_app/core/usecase/usecase.dart';
 import 'package:ligo_wallet_app/features/movements/domain/entities/public_user_entity.dart';
 import 'package:ligo_wallet_app/features/movements/domain/repositories/payment_token_repository.dart';
 
-class FindReceiverByPaymentTokenUseCase
-    implements UseCase<PublicUserEntity, FindReceiverByPaymentTokenParams> {
+/// Returns the public information of a user by token.
+class FindReceiverByPaymentTokenUseCase implements UseCase<PublicUserEntity, FindReceiverByPaymentTokenParams> {
   const FindReceiverByPaymentTokenUseCase(this.repository);
 
   final PaymentTokenRepository repository;
 
   @override
-  Future<Either<Failure, PublicUserEntity>> call(
-    FindReceiverByPaymentTokenParams params,
-  ) {
+  Future<Either<Failure, PublicUserEntity>> call(FindReceiverByPaymentTokenParams params) {
     return repository.findReceiverByToken(params.token);
   }
 }

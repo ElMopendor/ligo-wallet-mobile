@@ -2,7 +2,12 @@ import 'package:dio/dio.dart';
 import 'package:ligo_wallet_app/features/movements/data/models/movement_model.dart';
 import 'package:ligo_wallet_app/features/movements/data/models/movements_page_model.dart';
 
+/// Defines the contract for remote movement-related operations.
+///
+/// Implementations are responsible for communicating with the movements
+/// REST API.
 abstract class MovementsRemoteDataSource {
+  /// Returns a paginated list of movements.
   Future<MovementsPageModel> getMovements({
     String? search,
     String? type,
@@ -11,12 +16,11 @@ abstract class MovementsRemoteDataSource {
     int? limit = 20,
   });
 
+  /// Returns the details of a specific movement.
   Future<MovementModel> getMovementDetail(String id);
 
-  Future<MovementModel> transferMoney({
-    required String receiverUserId,
-    required double amount,
-  });
+  /// Transfers money to another user.
+  Future<MovementModel> transferMoney({required String receiverUserId, required double amount});
 }
 
 class MovementsRemoteDataSourceImpl implements MovementsRemoteDataSource {
@@ -54,21 +58,12 @@ class MovementsRemoteDataSourceImpl implements MovementsRemoteDataSource {
   }
 
   @override
-  Future<MovementModel> transferMoney({
-    required String receiverUserId,
-    required double amount,
-  }) async {
+  Future<MovementModel> transferMoney({required String receiverUserId, required double amount}) async {
     final response = await _dio.post<Map<String, dynamic>>(
       '/movements/transfer',
-      data: {
-        'receiverUserId': receiverUserId,
-        'amount': amount.toStringAsFixed(2),
-        'description': 'Transferencia',
-      },
+      data: {'receiverUserId': receiverUserId, 'amount': amount.toStringAsFixed(2), 'description': 'Transferencia'},
     );
 
-    return MovementModel.fromJson(
-      response.data!['movement'] as Map<String, dynamic>,
-    );
+    return MovementModel.fromJson(response.data!['movement'] as Map<String, dynamic>);
   }
 }

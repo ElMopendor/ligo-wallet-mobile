@@ -5,16 +5,14 @@ import 'package:ligo_wallet_app/core/usecase/usecase.dart';
 import 'package:ligo_wallet_app/features/movements/domain/entities/public_user_entity.dart';
 import 'package:ligo_wallet_app/features/movements/domain/repositories/users_repository.dart';
 
-class FindCounterpartyByMovementUseCase
-    implements UseCase<PublicUserEntity, FindCounterpartyByMovementParams> {
+/// Returns the counterparty associated with a movement.
+class FindCounterpartyByMovementUseCase implements UseCase<PublicUserEntity, FindCounterpartyByMovementParams> {
   const FindCounterpartyByMovementUseCase(this.repository);
 
   final UsersRepository repository;
 
   @override
-  Future<Either<Failure, PublicUserEntity>> call(
-    FindCounterpartyByMovementParams params,
-  ) {
+  Future<Either<Failure, PublicUserEntity>> call(FindCounterpartyByMovementParams params) {
     return repository.findCounterpartyByMovementId(params.movementId);
   }
 }

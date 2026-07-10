@@ -1,10 +1,10 @@
 import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
+import 'package:ligo_wallet_app/core/error/failure.dart';
+import 'package:ligo_wallet_app/core/usecase/usecase.dart';
+import 'package:ligo_wallet_app/features/auth/domain/repositories/auth_repository.dart';
 
-import '../../../../core/error/failure.dart';
-import '../../../../core/usecase/usecase.dart';
-import '../repositories/auth_repository.dart';
-
+/// Registers a new user.
 class RegisterUseCase implements UseCase<Unit, RegisterParams> {
   const RegisterUseCase(this.repository);
 
@@ -22,12 +22,7 @@ class RegisterUseCase implements UseCase<Unit, RegisterParams> {
 }
 
 class RegisterParams extends Equatable {
-  const RegisterParams({
-    required this.name,
-    required this.email,
-    required this.phoneNumber,
-    required this.password,
-  });
+  const RegisterParams({required this.name, required this.email, required this.phoneNumber, required this.password});
 
   final String name;
   final String email;

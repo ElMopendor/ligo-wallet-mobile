@@ -3,12 +3,15 @@ import 'package:dio/dio.dart';
 import '../models/auth_response_model.dart';
 import '../models/user_model.dart';
 
+/// Defines the contract for remote authentication operations.
+///
+/// Implementations are responsible for communicating with the authentication
+/// REST API.
 abstract class AuthRemoteDataSource {
-  Future<AuthResponseModel> login({
-    required String identifier,
-    required String password,
-  });
+  /// Authenticates a user using an email address or phone number.
+  Future<AuthResponseModel> login({required String identifier, required String password});
 
+  /// Registers a new user.
   Future<void> register({
     required String name,
     required String email,
@@ -16,8 +19,10 @@ abstract class AuthRemoteDataSource {
     required String password,
   });
 
+  /// Returns the authenticated user's profile.
   Future<UserModel> me();
 
+  /// Ends the current authenticated session.
   Future<void> logout({required String refreshToken});
 }
 
@@ -27,10 +32,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   final Dio _dio;
 
   @override
-  Future<AuthResponseModel> login({
-    required String identifier,
-    required String password,
-  }) async {
+  Future<AuthResponseModel> login({required String identifier, required String password}) async {
     final response = await _dio.post<Map<String, dynamic>>(
       '/auth/login',
       data: {'identifier': identifier, 'password': password},
@@ -48,12 +50,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   }) async {
     await _dio.post<Map<String, dynamic>>(
       '/auth/register',
-      data: {
-        'name': name,
-        'email': email,
-        'phoneNumber': phoneNumber,
-        'password': password,
-      },
+      data: {'name': name, 'email': email, 'phoneNumber': phoneNumber, 'password': password},
     );
   }
 
