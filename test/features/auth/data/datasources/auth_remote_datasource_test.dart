@@ -67,7 +67,6 @@ void main() {
 
       expect(result, isA<AuthResponseModel>());
 
-      // Ajusta estos nombres si tu modelo usa otros getters.
       expect(result.accessToken, 'access-token');
       expect(result.refreshToken, refreshToken);
       expect(result.user.email, identifier);
@@ -147,7 +146,6 @@ void main() {
 
       expect(result, isA<UserModel>());
 
-      // Ajusta estos campos si UserModel usa otros nombres.
       expect(result.id, userJson['id']);
       expect(result.name, userJson['name']);
       expect(result.email, userJson['email']);
