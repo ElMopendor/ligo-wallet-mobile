@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "316447539707",
+    "project_id": "ligo-wallet-app",
+    "storage_bucket": "ligo-wallet-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:316447539707:android:b3ff01ea3ea3d53e730b5e",
+        "android_client_info": {
+          "package_name": "com.example.ligo_wallet_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAWcAxf5OZqb8HH-iayDRRc5wcNecu7NxE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

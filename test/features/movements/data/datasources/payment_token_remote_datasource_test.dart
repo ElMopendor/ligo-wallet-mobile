@@ -87,7 +87,7 @@ void main() {
     test('debe lanzar TypeError si el receiver viene incompleto en el JSON', () async {
       const invalidJson = <String, dynamic>{
         'token': token,
-        'receiver': <String, dynamic>{'id': 'testing-id'}, // faltan name, email, phoneNumber
+        'receiver': <String, dynamic>{'id': 'testing-id'},
       };
 
       when(() => dio.get<Map<String, dynamic>>('/payment-token/me')).thenAnswer(

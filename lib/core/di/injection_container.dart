@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
@@ -54,6 +55,13 @@ import 'package:ligo_wallet_app/features/movements/data/repositories/accounts_re
 import 'package:ligo_wallet_app/features/movements/domain/repositories/accounts_repository.dart';
 import 'package:ligo_wallet_app/features/movements/domain/usecases/get_my_account_usecase.dart';
 import 'package:ligo_wallet_app/features/movements/presentation/bloc/account/account_cubit.dart';
+import 'package:ligo_wallet_app/features/notifications/data/datasources/notifications_remote_datasource.dart';
+import 'package:ligo_wallet_app/features/notifications/data/repositories/notifications_repository_impl.dart';
+import 'package:ligo_wallet_app/features/notifications/domain/repositories/notifications_repository.dart';
+import 'package:ligo_wallet_app/features/notifications/domain/usecases/handle_notification_usecase.dart';
+import 'package:ligo_wallet_app/features/notifications/domain/usecases/initialize_notifications_usecase.dart';
+import 'package:ligo_wallet_app/features/notifications/domain/usecases/register_device_token_usecase.dart';
+import 'package:ligo_wallet_app/features/notifications/presentation/cubit/notifications_cubit.dart';
 
 final sl = GetIt.instance;
 
@@ -127,4 +135,21 @@ Future<void> initDependencies() async {
   sl.registerLazySingleton(() => GetMyPaymentTokenUseCase(sl()));
   sl.registerLazySingleton(() => FindReceiverByPaymentTokenUseCase(sl()));
   sl.registerFactory(() => PaymentTokenCubit(getMyPaymentTokenUseCase: sl()));
+
+  //NOTIFICATIONS
+  sl.registerLazySingleton<FirebaseMessaging>(() => FirebaseMessaging.instance);
+  sl.registerLazySingleton<NotificationsRemoteDataSource>(
+    () => NotificationsRemoteDataSourceImpl(firebaseMessaging: sl(), dio: sl<Dio>()),
+  );
+  sl.registerLazySingleton<NotificationsRepository>(() => NotificationsRepositoryImpl(sl()));
+  sl.registerLazySingleton(() => InitializeNotificationsUseCase(sl()));
+  sl.registerLazySingleton(() => RegisterDeviceTokenUseCase(sl()));
+  sl.registerLazySingleton(() => HandleNotificationUseCase(sl()));
+  sl.registerLazySingleton(
+    () => NotificationsCubit(
+      initializeNotificationsUseCase: sl(),
+      registerDeviceTokenUseCase: sl(),
+      handleNotificationUseCase: sl(),
+    ),
+  );
 }
