@@ -1,0 +1,115 @@
+name: Firebase App Distribution - Dev
+
+on:
+  release:
+    types:
+      - published
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firebase-app-distribution-dev
+  cancel-in-progress: false
+
+jobs:
+  distribute-dev:
+    name: Build and distribute DEV APK
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.41.1"
+          channel: stable
+          cache: true
+
+      - name: Verify Flutter version
+        run: flutter --version
+
+      - name: Create google-services.json
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON_DEV }}
+        run: |
+          mkdir -p android/app
+          printf '%s' "$GOOGLE_SERVICES_JSON" \
+            > android/app/google-services.json
+
+      - name: Validate Firebase package name
+        run: |
+          grep -q '"package_name": "com.angelrojasdev.ligo_wallet_app"' \
+            android/app/google-services.json || {
+              echo "google-services.json does not match the Android application ID."
+              exit 1
+            }
+
+      - name: Build DEV release APK
+        run: |
+          chmod +x scripts/build-dev-release.sh
+          ./scripts/build-dev-release.sh
+
+      - name: Verify APK
+        run: |
+          test -f build/app/outputs/flutter-apk/app-release.apk
+          ls -lh build/app/outputs/flutter-apk/app-release.apk
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Firebase CLI
+        run: npm install --global firebase-tools
+
+      - name: Create Firebase credentials
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_DEV }}
+        run: |
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" \
+            > "$RUNNER_TEMP/firebase-service-account.json"
+
+      - name: Create release notes
+        env:
+          RELEASE_NAME: ${{ github.event.release.name }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_BODY: ${{ github.event.release.body }}
+        run: |
+          {
+            echo "Ligo Wallet DEV"
+            echo
+            echo "Release: ${RELEASE_NAME:-$RELEASE_TAG}"
+            echo "Tag: $RELEASE_TAG"
+            echo "Commit: $GITHUB_SHA"
+            echo
+            echo "$RELEASE_BODY"
+          } > "$RUNNER_TEMP/release-notes.txt"
+
+      - name: Distribute APK to Firebase App Distribution
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/firebase-service-account.json
+          FIREBASE_APP_ID: ${{ secrets.FIREBASE_APP_ID_DEV }}
+        run: |
+          firebase appdistribution:distribute \
+            build/app/outputs/flutter-apk/app-release.apk \
+            --app "$FIREBASE_APP_ID" \
+            --groups "dev-testers" \
+            --release-notes-file "$RUNNER_TEMP/release-notes.txt"
+
+      - name: Clean temporary credentials
+        if: always()
+        run: |
+          rm -f "$RUNNER_TEMP/firebase-service-account.json"
+          rm -f "$RUNNER_TEMP/release-notes.txt"
+          rm -f android/app/google-services.json
