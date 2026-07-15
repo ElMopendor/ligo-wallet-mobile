@@ -10,6 +10,7 @@ import 'package:ligo_wallet_app/features/auth/presentation/bloc/login/login_bloc
 import 'package:ligo_wallet_app/features/auth/presentation/bloc/session/session_cubit.dart';
 import 'package:ligo_wallet_app/core/presentation/widgets/app_gap.dart';
 import 'package:ligo_wallet_app/core/presentation/widgets/app_insets.dart';
+import 'package:ligo_wallet_app/features/auth/presentation/pages/login_page_keys.dart';
 import 'package:ligo_wallet_app/features/auth/presentation/widgets/logo_header.dart';
 
 class LoginPage extends StatelessWidget {
@@ -76,6 +77,7 @@ class _LoginView extends StatelessWidget {
                       const SizedBox(height: 96),
 
                       TextFormField(
+                        key: LoginPageKeys.identifierField,
                         initialValue: context.read<LoginBloc>().state.identifier,
                         keyboardType: TextInputType.emailAddress,
                         textInputAction: TextInputAction.next,
@@ -96,6 +98,7 @@ class _LoginView extends StatelessWidget {
                         selector: (state) => state.obscurePassword,
                         builder: (context, obscurePassword) {
                           return TextFormField(
+                            key: LoginPageKeys.passwordField,
                             initialValue: context.read<LoginBloc>().state.password,
                             obscureText: obscurePassword,
                             textInputAction: TextInputAction.done,
@@ -105,6 +108,7 @@ class _LoginView extends StatelessWidget {
                               labelText: 'Contraseña',
                               prefixIcon: const Icon(Icons.lock_outline_rounded),
                               suffixIcon: IconButton(
+                                key: LoginPageKeys.passwordVisibilityButton,
                                 onPressed: () {
                                   context.read<LoginBloc>().add(const LoginPasswordVisibilityToggled());
                                 },
@@ -126,7 +130,12 @@ class _LoginView extends StatelessWidget {
                         selector: (state) => state.status,
                         builder: (context, status) {
                           final isLoading = status == LoginStatus.loading;
-                          return AppButton(label: 'Ingresar', isLoading: isLoading, onPressed: () => _submit(context));
+                          return AppButton(
+                            key: LoginPageKeys.submitButton,
+                            label: 'Ingresar',
+                            isLoading: isLoading,
+                            onPressed: () => _submit(context),
+                          );
                         },
                       ),
 
@@ -139,6 +148,7 @@ class _LoginView extends StatelessWidget {
                             child: Text('¿No tienes una cuenta?', style: TextStyle(color: AppColors.textSecondary)),
                           ),
                           TextButton(
+                            key: LoginPageKeys.registerButton,
                             onPressed: () {
                               context.push(AppRoutes.register);
                             },

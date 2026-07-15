@@ -15,6 +15,7 @@ import 'package:ligo_wallet_app/features/movements/presentation/bloc/movement_fl
 import 'package:ligo_wallet_app/features/movements/presentation/bloc/movement_flow/movement_return_target.dart';
 import 'package:ligo_wallet_app/features/movements/presentation/bloc/account/account_cubit.dart';
 import 'package:ligo_wallet_app/features/movements/presentation/bloc/movements_bloc.dart';
+import 'package:ligo_wallet_app/features/movements/presentation/pages/movements_page_keys.dart';
 import 'package:ligo_wallet_app/features/movements/presentation/widgets/balance_card.dart';
 import 'package:ligo_wallet_app/features/movements/presentation/widgets/movements_header.dart';
 import 'package:ligo_wallet_app/features/movements/presentation/widgets/movements_resume.dart';
@@ -70,6 +71,7 @@ class _MovementsView extends StatelessWidget {
           ),
         ],
         child: Scaffold(
+          key: MovementsPageKeys.page,
           bottomNavigationBar: SafeArea(
             minimum: AppInsets.bottomNavigation,
             child: Row(
