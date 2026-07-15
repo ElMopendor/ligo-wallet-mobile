@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:ligo_wallet_app/core/constants/app_constants.dart';
 import 'package:ligo_wallet_app/core/di/injection_container.dart';
 import 'package:ligo_wallet_app/core/presentation/widgets/app_button.dart';
 import 'package:ligo_wallet_app/core/router/app_routes.dart';
@@ -156,6 +157,7 @@ class _LoginView extends StatelessWidget {
                           ),
                         ],
                       ),
+                      Text(AppConstants.baseUrl),
                     ],
                   ),
                 ),
